@@ -24,7 +24,7 @@ use Mike42\Escpos\Printer;
  *   ====
  *
  * Sustituye solo el cuerpo (setBody) del ticket de Servicios; cabecera, pie,
- * máquinas y trabajos siguen siendo los de Servicios. Se registra en Init.php
+ * trabajos siguen siendo los de Servicios. Se registra en Init.php
  * en lugar del formato original, así que en SendTicket sigue habiendo un
  * único formato "service".
  */
@@ -161,7 +161,6 @@ class ServicioTicket extends Service
             static::line('');
         }
 
-        static::setMachines($model, $printer);
         static::setWorks($model, $printer);
 
         static::line(str_repeat('=', $width));
