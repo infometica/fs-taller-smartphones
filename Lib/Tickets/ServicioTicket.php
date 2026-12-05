@@ -32,8 +32,8 @@ class ServicioTicket extends Service
 {
     /**
      * Igual que la cabecera de Tickets, pero con el logo de Infomética (Assets/ticket-logo.png,
-     * 1 bit, 384 px, sin el lema) en lugar del nombre corto, y una línea en blanco entre el nombre completo
-     * de la empresa y su dirección. Si el logo no se puede cargar, imprime el nombre corto.
+     * 1 bit, 384 px, sin el lema) en lugar del nombre corto, y solo la dirección y el teléfono de la empresa
+     * (sin nombre fiscal ni NIF). Si el logo no se puede cargar, imprime el nombre corto.
      */
     protected static function setHeader(ModelClass $model, TicketPrinter $printer, string $title): void
     {
@@ -49,19 +49,18 @@ class ServicioTicket extends Service
         }
 
         static::$escpos->setTextSize($printer->head_font_size, $printer->head_font_size);
-        static::$escpos->text(static::sanitize($company->nombre) . "\n\n");
         static::$escpos->setJustification();
 
+        // sin el nombre ni el NIF de la empresa (Pedro, 2026-12-05): dirección y teléfono debajo
         static::$escpos->text(static::sanitize($company->direccion) . "\n");
         static::$escpos->text(static::sanitize('CP: ' . $company->codpostal . ', ' . $company->ciudad) . "\n");
-        static::$escpos->text(static::sanitize($company->tipoidfiscal . ': ' . $company->cifnif) . "\n\n");
-
         if ($printer->print_comp_tlf) {
             $phones = array_filter([$company->telefono1, $company->telefono2]);
             if ($phones) {
-                static::$escpos->text(static::sanitize(implode(' / ', $phones)) . "\n");
+                static::$escpos->text(static::sanitize('Tlf: ' . implode(' / ', $phones)) . "\n");
             }
         }
+        static::$escpos->text("\n");
 
         static::$escpos->text(static::sanitize($title) . "\n");
         static::setHeaderTPV($model, $printer);
