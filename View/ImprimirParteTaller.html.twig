@@ -228,6 +228,10 @@
                     {{ trans('hour') }} <strong>{{ fsc.servicio.hora }}</strong>
                     <span class="sep">&bull;</span>
                     {{ trans('served-by') }} <strong>{{ (fsc.agente.nombre ?? fsc.servicio.nick) is empty ? '-' : (fsc.agente.nombre ?? fsc.servicio.nick) }}</strong>
+                    {% if fsc.empresa.telefono1 %}
+                        <span class="sep">&bull;</span>
+                        Tel. tienda <strong>{{ fsc.empresa.telefono1 }}</strong>
+                    {% endif %}
                 </div>
             </div>
 
